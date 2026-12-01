@@ -181,6 +181,14 @@ input[type='checkbox'] { width: 28px; height: 28px; min-height: 0; accent-color:
 .meal-sub { color: var(--muted); font-size: .85rem; }
 .meal-actions { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
 .meal-empty { display: flex; flex-direction: column; gap: .4rem; }
+
+/* 끼니별 운동 (운동 플랜) */
+.ex-line { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; font-size: .85rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: .45rem; }
+.ex-line svg { flex: none; color: var(--primary); }
+.ex-label { color: var(--primary); font-weight: 600; }
+.ex-name { color: var(--text); font-weight: 600; }
+.ex-min { font-variant-numeric: tabular-nums; }
+.day-ex { margin-left: .5rem; color: var(--primary); font-weight: 600; font-variant-numeric: tabular-nums; }
 .day-detail summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: .4rem; }
 .week { display: flex; flex-direction: column; gap: .9rem; }
 .pager { display: grid; grid-template-columns: auto 1fr auto; gap: .5rem; align-items: center; text-align: center; }
@@ -382,6 +390,18 @@ input[type='checkbox'] { width: 28px; height: 28px; min-height: 0; accent-color:
 .mm-d.sat { color: var(--primary); } .mm-d.sun { color: var(--bad); }
 .mm-d.today { font-weight: 600; outline: 2px solid var(--primary); }
 .mm-dot { width: 7px; height: 7px; border-radius: 99px; }
+.mm td { vertical-align: top; }
+.mm-d { min-height: 58px; gap: 1px; padding: 3px 1px; justify-content: flex-start; }
+.mm-n { display: flex; align-items: center; gap: 3px; }
+.mm-nm, .mm-ex { max-width: 100%; overflow: hidden; font-size: .62rem; line-height: 1.25; font-weight: 400; }
+/* 메뉴 이름: 좁은 칸에서도 읽히게 두 줄까지 */
+.mm-nm { color: var(--text); white-space: normal; word-break: break-all; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.mm-ex { color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 2px; }
+.mm-ex svg { flex: none; }
+.mm-ex-t { overflow: hidden; text-overflow: ellipsis; }
+.mm-min { flex: none; font-variant-numeric: tabular-nums; }
+@media (max-width: 899px) { .mm-min { display: none; } }
+.mm-note { margin: .35rem 0 0; }
 .mm-legend { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .3rem .8rem; font-size: .78rem; }
 .mm-legend li { display: flex; align-items: center; gap: .3rem; }
 @media print { .sidebar, .banner, .dash-cards { display: none !important; } .only-wide { display: block !important; } .only-narrow { display: none !important; } }

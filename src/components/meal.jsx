@@ -6,6 +6,8 @@ import { MEAL_KEYS, entryNutrition, dayTotals, round, won } from '../lib/nutriti
 import { suggestions } from '../lib/planner';
 import { fmtDate, weekday, WD } from '../lib/date';
 import { Modal, NutrientBars, Estimate } from './ui';
+import { ExerciseLine } from './exercise';
+import { dayExerciseMinutes } from '../lib/exercise';
 import { go } from '../router';
 import Plate from './Plate';
 import { t } from '../i18n';
@@ -58,6 +60,7 @@ export function MealCard({ date, meal, entry, compact, showEaten, readOnly }) {
           </div>
         </button>
       )}
+      <ExerciseLine date={date} meal={meal} />
       {entry && !readOnly && (
         <div className="meal-actions no-print">
           {showEaten && (
@@ -198,6 +201,7 @@ export function DayPanel({ date, compact, showEaten, title, hideRegen }) {
   const totals = dayTotals(day, targets);
   const snacks = state.snacks[date] || [];
   const snackKcal = snacks.reduce((s, x) => s + (Number(x.kcal) || 0), 0);
+  const exMin = dayExerciseMinutes(date, state.profile);
   const regen = () => {
     const r = generate([date], { overwrite: true });
     notify(r.warnings[0] || t('이 날 식단을 새로 만들었어요 (고정·외식 끼니는 그대로)'));
@@ -209,6 +213,7 @@ export function DayPanel({ date, compact, showEaten, title, hideRegen }) {
         <div className="day-kcal">
           <b>{round(totals.kcal).toLocaleString()}</b> / {round(targets.meals.kcal).toLocaleString()} kcal
           {totals.unknown > 0 && <span className="muted small"> {t('(외식 {n}끼 제외)', { n: totals.unknown })}</span>}
+          {exMin > 0 && <span className="day-ex">{t('운동 {n}분', { n: exMin })}</span>}
         </div>
       </div>
       <div className={`meals ${compact ? 'compact' : ''}`}>
