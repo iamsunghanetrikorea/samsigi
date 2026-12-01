@@ -202,7 +202,6 @@ export default {
   '메뉴 이름을 누르면 1~4인분 재료량, 대체 재료, 단계별 조리법이 나와요. 🔊 버튼은 조리법을 읽어 주고, ⏱ 버튼은 타이머를 켭니다.': { zh: '点菜名可查看1~4人份的食材用量、替代食材和分步做法。🔊 按钮会朗读做法，⏱ 按钮会开启计时器。', ja: 'メニュー名を押すと、1〜4人分の材料の量、代わりの材料、手順ごとの作り方が出ます。🔊 ボタンは作り方を読み上げ、⏱ ボタンはタイマーをつけます。', en: 'Tap a dish name to see ingredients for 1–4 servings, substitutes and step-by-step directions. 🔊 reads the steps aloud, and ⏱ starts a timer.' },
   '식단의 재료가 품목별로 합쳐집니다. 집에 있는 양을 적으면 살 양에서 빠지고, 인쇄하거나 CSV로 내보낼 수 있어요.': { zh: '饮食中的食材会按品类汇总。填写家里已有的量，就会从要买的量中扣除，还可以打印或导出为CSV。', ja: '献立の材料が品目ごとにまとめられます。家にある量を書くと買う量から引かれ、印刷やCSVでの書き出しもできます。', en: "Ingredients from your plan are added up by item. Enter what you have at home and it's taken off the list. You can print it or export it as CSV." },
   '외식': { zh: '外食', ja: '外食', en: 'Eating out' },
-  '‘식당’에서 주변 식당을 찾고 ‘외식 기록’을 누르면 그 끼니가 외식으로 바뀌고 장보기에서 빠집니다.': { zh: '在“餐厅”中查找附近餐厅并点“记录外食”，该餐就会改为外食，并从买菜清单中去掉。', ja: '「食堂」で近くの食堂を探して「外食を記録」を押すと、その食事が外食に変わり、買い物から外れます。', en: "Find nearby places under 'Restaurants' and tap 'Log eating out'. That meal becomes eating out and is removed from shopping." },
   '홈 화면에 설치': { zh: '安装到主屏幕', ja: 'ホーム画面に追加', en: 'Add to home screen' },
   '휴대폰 브라우저 메뉴에서 ‘홈 화면에 추가’를 누르면 앱처럼 쓸 수 있고, 인터넷이 없어도 식단과 레시피를 볼 수 있어요.': { zh: '在手机浏览器菜单中点“添加到主屏幕”，就能像应用一样使用，没有网络也能查看饮食和食谱。', ja: 'スマホのブラウザのメニューで「ホーム画面に追加」を押すとアプリのように使え、インターネットがなくても献立とレシピを見られます。', en: "Tap 'Add to Home Screen' in your phone's browser menu to use it like an app. You can see your meals and recipes even without internet." },
 

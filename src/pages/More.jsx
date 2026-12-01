@@ -7,6 +7,7 @@ export default function More({ route }) {
       <h1>{t('더보기')}</h1>
       <div className="quick">
         <button className="tile" onClick={() => go('/plan')}><span aria-hidden>📅</span>{t('식단 계획')}</button>
+        <button className="tile" onClick={() => go('/eat-out')}><span aria-hidden>📍</span>{t('주변 식당')}</button>
         <button className="tile" onClick={() => go('/shopping?view=list')}><span aria-hidden>📝</span>{t('장보기 목록')}</button>
         <button className="tile" onClick={() => go('/stats')}><span aria-hidden>📊</span>{t('영양 통계')}</button>
         <button className="tile" onClick={() => go('/settings')}><span aria-hidden>⚙️</span>{t('설정·백업')}</button>
@@ -40,8 +41,10 @@ function Help({ short }) {
       <h3>4. {t('장보기')}</h3>
       <p>{t('식단의 재료가 품목별로 합쳐집니다. 집에 있는 양을 적으면 살 양에서 빠지고, 인쇄하거나 CSV로 내보낼 수 있어요.')}</p>
       <h3>5. {t('외식')}</h3>
-      <p>{t('‘식당’에서 주변 식당을 찾고 ‘외식 기록’을 누르면 그 끼니가 외식으로 바뀌고 장보기에서 빠집니다.')}</p>
-      <h3>6. {t('홈 화면에 설치')}</h3>
+      <p>{t('‘주변 식당’(휴대폰은 ‘더보기’ 안)에서 식당을 찾고 ‘외식 기록’을 누르면 그 끼니가 외식으로 바뀌고 장보기에서 빠집니다.')}</p>
+      <h3>6. {t('운동')}</h3>
+      <p>{t('‘운동’ 화면에서 오늘 아침·점심·저녁 운동과 한 달 운동표를 볼 수 있어요. ‘운동추천’을 누르면 남은 날의 운동을 새로 짜 주고, 마친 운동은 ‘완료’로 기록해요.')}</p>
+      <h3>7. {t('홈 화면에 설치')}</h3>
       <p>{t('휴대폰 브라우저 메뉴에서 ‘홈 화면에 추가’를 누르면 앱처럼 쓸 수 있고, 인터넷이 없어도 식단과 레시피를 볼 수 있어요.')}</p>
     </section>
   );

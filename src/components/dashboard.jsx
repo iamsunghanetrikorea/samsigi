@@ -12,8 +12,9 @@ import { mapLinks, linkTarget } from '../pages/Restaurants';
 import { go } from '../router';
 import { t } from '../i18n';
 import TargetStats from './shadcn-space/TargetStats';
-import { exerciseFor } from '../lib/exercise';
-import { ExerciseIcon } from './exercise';
+import { getMonthPlan, isRest, PERIODS } from '../lib/exercise';
+import { EX_BY_ID } from '../data/exercises';
+import { ExerciseIcon, slotIcon } from './exercise';
 import { Sunrise, Sun, Moon, Lock, CookingPot, ShoppingBasket, MapPin, CalendarDays, Soup, Fish, UtensilsCrossed, ChevronRight } from 'lucide-react';
 
 // 번역된 제목으로 짧은 이름 만들기 (한국어일 땐 그대로)
@@ -186,6 +187,9 @@ export function MonthMini() {
   const dates = monthDates(ym);
   const lead = (parse(dates[0]).getDay() + 6) % 7;
   const ws = weekStart(td);
+  const exDays = getMonthPlan(state, ym).days;
+  // 그날의 주 운동: 점심 운동, 쉬는 날이면 다른 시간대 운동
+  const mainEx = (d) => { const day = exDays[d]; if (!day) return null; return [day.lunch, day.breakfast, day.dinner].find((x) => !isRest(x)) || day.lunch; };
   const cells = [...Array(lead).fill(null), ...dates];
   const weeks = [];
   for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
@@ -205,13 +209,15 @@ export function MonthMini() {
                 const r = RECIPE_BY_ID[day.dinner?.recipeId] || RECIPE_BY_ID[day.lunch?.recipeId];
                 const g = foodGroup(r);
                 const menu = e?.eatOut ? t(e.eatOut.name) : st(r);
-                const ex = exerciseFor(d, 'dinner', state.profile);
+                const ex = mainEx(d);
+                const exA = ex && EX_BY_ID[ex.id];
+                const exDone = exDays[d] && PERIODS.some((k) => exDays[d][k].completed);
                 return (
                   <td key={j}>
-                    <button className={`mm-d ${d === td ? 'today' : ''} ${j === 5 ? 'sat' : j === 6 ? 'sun' : ''}`} onClick={() => go(`/plan?view=week&d=${d}`)} aria-label={`${t('{d}일', { d: Number(d.slice(8)) })}${menu ? ` ${menu}` : ''}${ex ? ` · ${t(ex.name)} ${t('{n}분', { n: ex.min })}` : ''}`}>
+                    <button className={`mm-d ${d === td ? 'today' : ''} ${j === 5 ? 'sat' : j === 6 ? 'sun' : ''}`} onClick={() => go(`/plan?view=week&d=${d}`)} aria-label={`${t('{d}일', { d: Number(d.slice(8)) })}${menu ? ` ${menu}` : ''}${exA ? ` · ${t(exA.name)} ${t('{n}분', { n: ex.minutes })}` : ex ? ` · ${t('휴식')}` : ''}`}>
                       <span className="mm-n">{Number(d.slice(8))}<span className="mm-dot" style={{ background: g ? FOOD_GROUPS[g].color : 'transparent' }} /></span>
                       {menu && <span className="mm-nm">{menu}</span>}
-                      {ex && <span className="mm-ex"><ExerciseIcon ic={ex.ic} size={11} /><span className="mm-ex-t">{t(ex.short)}</span><span className="mm-min">{t('{n}분', { n: ex.min })}</span></span>}
+                      {ex && <span className={`mm-ex ${exDone ? 'done' : ''}`}><ExerciseIcon ic={slotIcon(ex)} size={11} /><span className="mm-ex-t">{exA ? t(exA.short) : t('휴식')}</span>{exA && <span className="mm-min">{t('{n}분', { n: ex.minutes })}</span>}</span>}
                     </button>
                   </td>
                 );
@@ -223,7 +229,7 @@ export function MonthMini() {
       <ul className="mm-legend">
         {Object.values(FOOD_GROUPS).map((g) => <li key={g.label}><span className="dot" style={{ background: g.color }} />{t(g.label)}</li>)}
       </ul>
-      <p className="muted small mm-note">{t('날짜 아래에 그날 저녁 메뉴와 저녁 운동을 함께 적었어요.')}</p>
+      <p className="muted small mm-note">{t('날짜 아래에 그날 저녁 메뉴와 주 운동을 함께 적었어요.')}</p>
       <button className="btn ghost wide" onClick={() => go(`/plan?view=month&d=${td}`)}>{t('월간 식단 상세 보기')}</button>
     </section>
   );

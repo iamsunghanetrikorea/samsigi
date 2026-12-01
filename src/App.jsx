@@ -8,13 +8,14 @@ import RecipePage from './pages/Recipe';
 import RecipeList from './pages/RecipeList';
 import Market from './pages/Market';
 import Restaurants from './pages/Restaurants';
+import Exercise from './pages/Exercise';
 import Stats from './pages/Stats';
 import Settings from './pages/Settings';
 import More from './pages/More';
 import Onboarding from './pages/Onboarding';
 import { setLang, t } from './i18n';
 import LangButton from './i18n/LangButton';
-import { House, CalendarDays, UtensilsCrossed, ShoppingCart, MapPin, HeartPulse, Settings as SettingsIcon, Menu, UserRound, Check } from 'lucide-react';
+import { House, CalendarDays, UtensilsCrossed, ShoppingCart, MapPin, HeartPulse, Dumbbell, Settings as SettingsIcon, Menu, UserRound, Check } from 'lucide-react';
 import BrandMark from './components/BrandMark';
 
 const TOP_NAV = [
@@ -22,6 +23,7 @@ const TOP_NAV = [
   { path: '/plan', label: '식단 계획', icon: CalendarDays },
   { path: '/recipes', label: '레시피', icon: UtensilsCrossed },
   { path: '/shopping', label: '장보기', icon: ShoppingCart },
+  { path: '/exercise', label: '운동계획', icon: Dumbbell },
   { path: '/eat-out', label: '주변 식당', icon: MapPin },
   { path: '/stats', label: '내 건강', icon: HeartPulse },
 ];
@@ -35,10 +37,10 @@ const TAB_NAV = [
   { path: '/', label: '홈', icon: House },
   { path: '/recipes', label: '레시피', icon: UtensilsCrossed },
   { path: '/shopping', label: '장보기', icon: ShoppingCart },
-  { path: '/eat-out', label: '식당', icon: MapPin },
+  { path: '/exercise', label: '운동', icon: Dumbbell },
   { path: '/more', label: '더보기', icon: Menu },
 ];
-const MORE_PATHS = ['/more', '/plan', '/stats', '/settings', '/help'];
+const MORE_PATHS = ['/more', '/plan', '/eat-out', '/stats', '/settings', '/help']; // 휴대폰에서 '더보기' 안에 있는 화면
 const TAB_PATHS = TAB_NAV.map((n) => n.path); // 휴대폰에서 좌우로 밀 때 옮겨 갈 차례
 const FONT_STEPS = [18, 20, 22, 24, 26];
 
@@ -67,6 +69,7 @@ export default function App() {
   else if (p === '/recipes') page = <RecipeList />;
   else if (p === '/shopping') page = <Market route={route} />;
   else if (p === '/eat-out') page = <Restaurants />;
+  else if (p === '/exercise') page = <Exercise />;
   else if (p === '/stats') page = <Stats />;
   else if (p === '/settings') page = <Settings />;
   else if (p === '/more' || p === '/help') page = <More route={route} />;

@@ -23,6 +23,7 @@ export const DEFAULT_STATE = {
   restMenus: null,      // 주변 식당 '나의 메뉴 입력'으로 더한 사진 버튼 [{id, name, photo?}] (null이면 예전 settings.customMenus에서 가져옴)
   restHidden: [],       // 주변 식당에서 길게 눌러 지운 기본 사진 버튼
   recipeMenus: [],      // 레시피 모음 '나의 메뉴 입력'으로 더한 사진 버튼 [{id, name, photo?, credit?}]
+  exercise: { profile: null, plans: {} }, // 운동계획: 운동 설정(null이면 기본 예시)과 월간 계획 { 'YYYY-MM': { month, seed, revision, days } }
 };
 const KEYS = Object.keys(DEFAULT_STATE);
 
@@ -41,6 +42,7 @@ export function StoreProvider({ children }) {
         if (v !== undefined) s[k] = v;
       }
       if (s.profile) s.profile = { ...DEFAULT_PROFILE, ...s.profile };
+      s.exercise = { ...DEFAULT_STATE.exercise, ...(s.exercise || {}) };
       // 예전에 만든 내 메뉴 이름에서 '…와 잡곡밥'·'…과 쌀밥' 떼기
       s.customRecipes = s.customRecipes.map((r) => (/(과|와) (잡곡밥|쌀밥)$/.test(r.title) ? { ...r, title: r.title.replace(/(과|와) (잡곡밥|쌀밥)$/, '') } : r));
       syncPack(s.addedRecipes);
@@ -164,6 +166,7 @@ export function StoreProvider({ children }) {
     const s = { ...DEFAULT_STATE };
     for (const k of KEYS) if (data[k] !== undefined) s[k] = data[k];
     if (s.profile) s.profile = { ...DEFAULT_PROFILE, ...s.profile };
+    s.exercise = { ...DEFAULT_STATE.exercise, ...(s.exercise || {}) };
     syncPack(s.addedRecipes);
     syncCustom(s.customRecipes);
     applyEdits(s.recipeEdits);

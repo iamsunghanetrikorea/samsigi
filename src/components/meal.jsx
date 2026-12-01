@@ -7,7 +7,7 @@ import { suggestions } from '../lib/planner';
 import { fmtDate, weekday, WD } from '../lib/date';
 import { Modal, NutrientBars, Estimate } from './ui';
 import { ExerciseLine } from './exercise';
-import { dayExerciseMinutes } from '../lib/exercise';
+import { getDayPlan, calculateDailyTotals, exProfileOf } from '../lib/exercise';
 import { go } from '../router';
 import Plate from './Plate';
 import { t } from '../i18n';
@@ -33,6 +33,8 @@ export function MealCard({ date, meal, entry, compact, showEaten, readOnly }) {
         {entry?.eatOut && <span className="badge out">{t('외식')}</span>}
         {entry && entry.servings > 1 && <span className="badge">{t('{n}인분', { n: entry.servings })}</span>}
       </div>
+      <div className="meal-row">
+      <span className="meal-tag">{t('메뉴')}</span>
       {!entry && (
         <div className="meal-empty">
           <p>{t('아직 정해진 메뉴가 없어요.')}</p>
@@ -60,6 +62,7 @@ export function MealCard({ date, meal, entry, compact, showEaten, readOnly }) {
           </div>
         </button>
       )}
+      </div>
       <ExerciseLine date={date} meal={meal} />
       {entry && !readOnly && (
         <div className="meal-actions no-print">
@@ -201,7 +204,7 @@ export function DayPanel({ date, compact, showEaten, title, hideRegen }) {
   const totals = dayTotals(day, targets);
   const snacks = state.snacks[date] || [];
   const snackKcal = snacks.reduce((s, x) => s + (Number(x.kcal) || 0), 0);
-  const exMin = dayExerciseMinutes(date, state.profile);
+  const exMin = calculateDailyTotals(getDayPlan(state, date), exProfileOf(state).weightKg).minutes;
   const regen = () => {
     const r = generate([date], { overwrite: true });
     notify(r.warnings[0] || t('이 날 식단을 새로 만들었어요 (고정·외식 끼니는 그대로)'));
