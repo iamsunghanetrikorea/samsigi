@@ -50,6 +50,8 @@ export default {
   '실제 날씨는 확인하지 않고 계절 기준으로만 추천해요. 미세먼지·폭염·빙판일 때는 실내 운동으로 바꿔 주세요.': { zh: '未查询实际天气，仅按季节推荐。遇雾霾、酷暑或结冰时请改为室内运动。', ja: '実際の天気は確認せず、季節だけを基準におすすめしています。大気汚染・猛暑・路面凍結のときは室内運動に替えてください。', en: 'Recommendations follow the season only; real weather is not checked. Switch to indoor exercise in smog, heat waves or ice.' },
   '칼로리는 MET 예시값으로 계산한 총 소모량 추정치예요 (MET × 3.5 × 체중 ÷ 200 × 분).': { zh: '热量是按MET示例值计算的总消耗估算值（MET × 3.5 × 体重 ÷ 200 × 分钟）。', ja: 'カロリーはMETの例の値で計算した総消費量の推定値です（MET × 3.5 × 体重 ÷ 200 × 分）。', en: 'Calories are total-burn estimates from example MET values (MET × 3.5 × weight ÷ 200 × minutes).' },
   '‘영상보기’는 유튜브 검색 결과로 연결돼요. 개별 영상은 검증하지 않았어요.': { zh: '“看视频”会打开YouTube搜索结果，未逐个核实视频。', ja: '「動画を見る」はYouTubeの検索結果につながります。個々の動画は検証していません。', en: '"Watch video" opens YouTube search results. Individual videos have not been verified.' },
+  '{date} {period} 운동': { zh: '{date} {period}运动', ja: '{date} {period}の運動', en: '{date} {period} exercise' },
+  '운동계획에서 바꾸기·한 달 보기': { zh: '在运动计划中更换·查看整月', ja: '運動プランで変更・1か月を見る', en: 'Change it or see the month in Exercise Plan' },
   '{date} {period} 대체운동': { zh: '{date} {period} 替换运动', ja: '{date} {period}の代わりの運動', en: '{date} {period}: swap exercise' },
   '내 설정과 계절, 앞뒤 날의 운동을 살펴 지금 바꿔도 안전한 운동만 보여 드려요. 피곤하거나 아프면 휴식을 고르세요.': { zh: '根据您的设置、季节和前后几天的运动，只显示现在更换也安全的运动。累了或不舒服请选择休息。', ja: '設定と季節、前後の日の運動を見て、いま替えても安全な運動だけを表示します。疲れているときや痛いときは休みを選んでください。', en: 'Only exercises that are safe to swap in — given your settings, the season and neighboring days — are shown. Choose rest if you are tired or sore.' },
   '이 시간은 쉬어요': { zh: '这个时段休息', ja: 'この時間は休みます', en: 'Rest at this time' },

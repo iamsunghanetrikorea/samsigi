@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react';
 import { Footprints, PersonStanding, Scale, Armchair, Waves, Dumbbell, Bike, Mountain, Sprout, HeartPulse, LandPlot, Volleyball, Coffee, Lock, ListOrdered, CirclePlay, Check, Repeat } from 'lucide-react';
 import { useStore } from '../store';
 import { EX_BY_ID } from '../data/exercises';
-import { exProfileOf, getMonthPlan, getDayPlan, slotInfo, isRest, intensityOf, stepMinutes, PERIOD_LABEL } from '../lib/exercise';
+import { exProfileOf, getMonthPlan, getDayPlan, slotInfo, isRest, intensityOf, stepMinutes, PERIOD_LABEL, toggleCompleted, setCompletedMinutes, getTodayInKorea } from '../lib/exercise';
+import { fmtDate, monthKey } from '../lib/date';
+import { Modal } from './ui';
 import { linkTarget } from '../pages/Restaurants';
 import { go } from '../router';
 import { t } from '../i18n';
@@ -29,30 +31,41 @@ export function useExercise() {
   return { state, update, notify, profile, planOf, save };
 }
 
-// 끼니 카드 안의 '운동' 줄: 그 시간대 운동 이름·시간·예상 칼로리 (누르면 운동계획 화면으로)
+// 끼니 카드 안의 '운동' 줄: 그 시간대 운동 이름·시간·예상 칼로리
+// 누르면 그 자리에서 창이 열려 운동방법(단계별)과 영상보기·완료 버튼이 바로 보임
 export function ExerciseLine({ date, meal }) {
-  const { state } = useStore();
+  const { state, profile, save } = useExercise();
+  const [open, setOpen] = useState(false);
   const s = getDayPlan(state, date)?.[meal];
   if (!s) return null;
-  const kg = exProfileOf(state).weightKg;
-  const x = slotInfo(s, kg);
+  const x = slotInfo(s, profile.weightKg);
+  const edit = (fn) => { const p = getMonthPlan(state, monthKey(date)); const next = fn(p); if (next !== p) save(next); };
   return (
     <div className="meal-row ex-row">
       <span className="meal-tag ex">{t('운동')}</span>
-      <button className={`meal-main link ${s.completed ? 'ex-done' : ''}`} onClick={() => go('/exercise')}>
+      <button className={`meal-main link ${s.completed ? 'ex-done' : ''}`} aria-haspopup="dialog" onClick={() => setOpen(true)}>
         <span className="ex-ico" aria-hidden><ExerciseIcon ic={slotIcon(s)} size={26} /></span>
         <div>
           <div className="meal-title">{x.rest ? t('휴식') : t(x.activity.name)}{s.completed && <Check className="ex-check" aria-label={t('완료')} size={18} strokeWidth={2.5} />}</div>
           <div className="meal-sub">{x.rest ? t('이 시간은 쉬어요') : <>{t('{n}분', { n: s.minutes })} · {kcalText(x.kcal)}</>}</div>
         </div>
       </button>
+      {open && (
+        <Modal title={t('{date} {period} 운동', { date: fmtDate(date), period: t(PERIOD_LABEL[meal]) })} onClose={() => setOpen(false)}>
+          <SlotCard date={date} period={meal} slot={s} profile={profile} alwaysOpen canComplete={date <= getTodayInKorea()}
+            onToggle={(d, p) => edit((plan) => toggleCompleted(plan, d, p))}
+            onMinutes={(d, p, v) => edit((plan) => setCompletedMinutes(plan, d, p, v))} />
+          <button className="btn ghost" onClick={() => { setOpen(false); go('/exercise'); }}>{t('운동계획에서 바꾸기·한 달 보기')}</button>
+        </Modal>
+      )}
     </div>
   );
 }
 
 // 시간대 카드: 운동명·아이콘·시간·장소·준비물·강도·예상 칼로리 + 운동방법/영상보기/완료/대체운동
-export function SlotCard({ date, period, slot, profile, canComplete = true, onToggle, onAlt, onLock, onMinutes }) {
-  const [open, setOpen] = useState(false);
+export function SlotCard({ date, period, slot, profile, canComplete = true, alwaysOpen = false, onToggle, onAlt, onLock, onMinutes }) {
+  // alwaysOpen: 운동방법을 처음부터 펼쳐 두고 접는 단추는 뺌 (홈에서 운동을 눌러 연 창)
+  const [open, setOpen] = useState(alwaysOpen);
   const x = slotInfo(slot, profile.weightKg);
   const a = x.activity;
   const time = profile.times?.[period];
@@ -99,7 +112,7 @@ export function SlotCard({ date, period, slot, profile, canComplete = true, onTo
           onAlt && <button className="btn small" onClick={() => onAlt(date, period)}><Repeat aria-hidden size={16} strokeWidth={1.75} />{t('운동 넣기')}</button>
         ) : (
           <>
-            <button className={`btn small ${open ? 'on' : ''}`} aria-expanded={open} onClick={() => setOpen(!open)}><ListOrdered aria-hidden size={16} strokeWidth={1.75} />{t('운동방법')}</button>
+            {!alwaysOpen && <button className={`btn small ${open ? 'on' : ''}`} aria-expanded={open} onClick={() => setOpen(!open)}><ListOrdered aria-hidden size={16} strokeWidth={1.75} />{t('운동방법')}</button>}
             <a className="btn small" href={a.youtube} {...linkTarget()}><CirclePlay aria-hidden size={16} strokeWidth={1.75} />{t('영상보기')}</a>
             {onToggle && <button className={`btn small ${slot.completed ? 'on' : 'primary'}`} aria-pressed={!!slot.completed} disabled={!canComplete} title={canComplete ? '' : t('아직 오지 않은 날이에요')} onClick={() => onToggle(date, period)}><Check aria-hidden size={16} strokeWidth={2.25} />{slot.completed ? t('완료 취소') : t('완료')}</button>}
             {onAlt && <button className="btn small" disabled={slot.completed} title={slot.completed ? t('완료한 운동은 바꾸지 않아요') : ''} onClick={() => onAlt(date, period)}><Repeat aria-hidden size={16} strokeWidth={1.75} />{t('대체운동')}</button>}
