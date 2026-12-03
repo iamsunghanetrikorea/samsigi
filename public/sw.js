@@ -19,7 +19,8 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+    // 사진 인식 모델(transformers-cache)은 앱을 고쳐도 다시 받지 않도록 남겨 둠
+    await Promise.all(keys.filter((k) => k !== CACHE && k !== 'transformers-cache').map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
 });

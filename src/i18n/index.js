@@ -28,6 +28,9 @@ export function t(ko, vars) {
   return fill((e && e[cur]) || s, vars);
 }
 
+// 지금 언어와 상관없이 정해 준 언어로 (없으면 null) — 사진 인식 이름표를 영어로 만들 때 사용
+export function tIn(ko, lang) { return DICT[String(ko)]?.[lang] || null; }
+
 // 사전에 있는지 (테스트·점검용)
 export function hasT(ko, lang) { return !!DICT[ko]?.[lang]; }
 export function allKeys() { return Object.keys(DICT); }

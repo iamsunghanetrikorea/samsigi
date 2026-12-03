@@ -2,6 +2,7 @@
 // 이름에서 요리 종류(찌개·국·볶음밥·덮밥…)와 주재료(김치·돼지고기·두부…)를 찾아
 // 식재료 DB에 있는 재료로 재료량·조리 순서를 채운다. 60세 이상에 맞게 간을 싱겁게 잡는다.
 import { ING } from '../data/ingredients';
+import { dishPreset } from '../data/dishPresets';
 
 // 이름 속 낱말 → 식재료 id, 1인분 양(g)
 const WORDS = [
@@ -131,8 +132,26 @@ function baseSteps(type, items, mains, vegs) {
   }
 }
 
+// 흔한 요리(삼계탕·피자…)는 미리 짜 둔 재료·순서로 초안을 만듦 (src/data/dishPresets.js)
+function fromPreset(name, p) {
+  return {
+    id: `my_${Date.now().toString(36)}`,
+    title: name, category: p.category, emoji: p.emoji || '🍽️',
+    meals: p.meals || ['lunch', 'dinner'], main: `my_${name}`,
+    prep: p.prep, cook: p.cook, difficulty: p.difficulty || 1,
+    soft: !!p.soft, tags: [...(p.tags || [])], subs: {},
+    items: p.items.map(([id, g]) => [id, g]),
+    steps: p.steps.map((s) => [...s]),
+    tip: p.tip ? `${p.tip} 재료와 순서는 집에서 드시는 방식에 맞게 고쳐 쓰세요.` : '자주 드시는 요리라 기본 재료로 초안을 만들었어요. 재료와 순서는 집에서 드시는 방식에 맞게 고쳐 쓰세요.',
+    source: '내가 추가한 메뉴 (앱이 메뉴 이름으로 만든 초안, 저염 조정)',
+    isCustom: true,
+  };
+}
+
 export function makeRecipe(rawName) {
   const name = rawName.trim().replace(/\s+/g, ' ');
+  const preset = dishPreset(name);
+  if (preset) return fromPreset(name, preset);
   const type = findType(name);
   const found = findIngredients(name.replace(/\s/g, '').replace(/무침|무생채/g, (w) => (w === '무생채' ? '무' : '')));
   const items = [...found];

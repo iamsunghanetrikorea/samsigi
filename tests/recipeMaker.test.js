@@ -31,3 +31,37 @@ describe('메뉴 이름으로 레시피 만들기', () => {
     expect(RECIPES).not.toContain(r);
   });
 });
+
+describe('흔한 요리 초안 (사진으로 찾기에서 잡히는 앱에 없는 요리)', async () => {
+  const { DISH_PRESETS } = await import('../src/data/dishPresets');
+  const { EXTRA_DISHES } = await import('../src/lib/visionVocab');
+  const { sumItems } = await import('../src/lib/nutrition');
+  const GENERIC = new Set(['볶음밥', '죽', '순대']); // 이름만으로도 기존 방식이 충분하거나 집에서 만들기 어려운 것
+
+  it('사진으로 찾는 앱 밖 요리마다 초안이 있음', () => {
+    for (const [ko] of EXTRA_DISHES) if (!GENERIC.has(ko)) expect(DISH_PRESETS[ko], ko).toBeTruthy();
+  });
+
+  it.each(Object.keys(DISH_PRESETS))('%s: 재료는 DB에 있고, 단계가 있고, 1인분 열량이 그럴듯함', (n) => {
+    const r = makeRecipe(n);
+    expect(r.title).toBe(n);
+    expect(r.isCustom).toBe(true);
+    for (const [id, g] of r.items) { expect(ING[id], `${n}: ${id}`).toBeTruthy(); expect(g).toBeGreaterThan(0); }
+    expect(r.steps.length).toBeGreaterThanOrEqual(3);
+    const kcal = sumItems(r.items).kcal;
+    expect(kcal, `${n} ${kcal}kcal`).toBeGreaterThan(250);
+    expect(kcal, `${n} ${kcal}kcal`).toBeLessThan(950);
+  });
+
+  it('피자는 치즈·토마토소스로, 띄어쓰기가 달라도 같은 초안', () => {
+    const ids = makeRecipe('피자').items.map(([id]) => id);
+    expect(ids).toEqual(expect.arrayContaining(['cheese', 'tomato_sauce', 'tortilla']));
+    expect(makeRecipe(' 나물반찬 ').items).toEqual(makeRecipe('나물 반찬').items);
+  });
+
+  it('초안을 고쳐도 원본 목록은 그대로', () => {
+    const a = makeRecipe('잡채');
+    a.items[0][1] = 999;
+    expect(makeRecipe('잡채').items[0][1]).toBe(100);
+  });
+});

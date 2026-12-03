@@ -14,6 +14,8 @@ import { googleAiUrl, breakfastAiPrompt } from '../lib/share';
 import { t } from '../i18n';
 import RecipeCard, { RecipeGrid, RecipeGridItem, IngredientTags } from '../components/shadcn-space/RecipeCard';
 import { MicButton, useSpeech } from '../components/Mic';
+import { CameraButton } from '../components/CameraFind';
+import { shrinkPhoto } from '../lib/photo';
 
 // 장보기 탭: 재료 고르기(사진) → 추천 레시피, 그리고 기존 장보기 목록
 export default function Market({ route }) {
@@ -78,7 +80,11 @@ function PickSearch() {
   const { listening, toggle } = useSpeech((said) => { setQ(said); run(said); });
   return (
     <>
-      <MicButton listening={listening} onClick={toggle} className="mic-btn mic-inline" />
+      {/* 마이크 아래에 카메라: 재료·요리 사진을 찍으면 기기 안에서 알아보고 레시피를 찾아 줌 */}
+      <span className="mic-col">
+        <MicButton listening={listening} onClick={toggle} className="mic-btn mic-inline" />
+        <CameraButton />
+      </span>
       <span className="recipe-search">
         <input type="search" aria-label={t('재료 이름으로 찾기')} placeholder={listening ? t('듣는 중…') : t('예: 두부, 계란')}
           value={q} onChange={(e) => setQ(e.target.value)} maxLength={20}
@@ -203,29 +209,6 @@ function Picker() {
       }} />
     </>
   );
-}
-
-// 올린 사진을 가운데 정사각으로 잘라 240px JPEG로 줄임 (기기 안에만 저장)
-function shrinkPhoto(src) {
-  return new Promise((resolve, reject) => {
-    const isFile = typeof src !== 'string';
-    const url = isFile ? URL.createObjectURL(src) : src;
-    const img = new Image();
-    if (!isFile) img.crossOrigin = 'anonymous'; // 인터넷 사진도 잘라 저장할 수 있게
-    const done = () => { if (isFile) URL.revokeObjectURL(url); };
-    img.onload = () => {
-      try {
-        const s = Math.min(img.naturalWidth, img.naturalHeight);
-        const c = document.createElement('canvas');
-        c.width = c.height = 240;
-        c.getContext('2d').drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, 240, 240);
-        resolve(c.toDataURL('image/jpeg', 0.82));
-      } catch (e) { reject(new Error(t('이 사진은 가져올 수 없어요'))); }
-      done();
-    };
-    img.onerror = () => { done(); reject(new Error(t('사진을 읽지 못했어요'))); };
-    img.src = url;
-  });
 }
 
 // 인터넷 찾기: 위키미디어 공용(Wikimedia Commons)에서 자유 이용 사진만 찾음
