@@ -832,20 +832,38 @@ input[type='checkbox'] { width: 28px; height: 28px; min-height: 0; accent-color:
 .mic-col { flex: none; display: flex; flex-direction: column; gap: .35rem; }
 .cam-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text); }
 .cam-btn:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
-/* 사진으로 찾기 창 */
-.cam-body { display: grid; gap: 1rem; padding: 1rem; }
-@media (min-width: 640px) { .cam-body { grid-template-columns: minmax(0, 220px) 1fr; align-items: start; } }
-.cam-photo { width: 100%; max-height: min(260px, 28vh); object-fit: contain; border-radius: 12px; background: var(--primary-soft); }
-.cam-main { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
-.cam-verdict { font-weight: 600; margin: 0; }
-.cam-sec h3 { margin: 0 0 .4rem; }
-.cam-sec .row { margin-top: .5rem; }
-.cam-dishes { display: flex; flex-direction: column; gap: .5rem; }
-.cam-dish { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .8rem; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 12px; }
-.cam-dish-name { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .45rem; }
-.cam-acts { gap: .4rem; }
+/* 사진으로 찾기 창: 위에 작은 사진+풀이, 가운데 고르는 목록, 아래에 늘 붙은 단추 */
+.cam-body { display: flex; flex-direction: column; gap: .8rem; }
+/* 창 본문 여백(1rem) 밖으로 단추 줄을 넓혀 창 아래에 꼭 붙임 */
+.modal-body:has(> .cam-foot) { padding-bottom: 0; }
+.cam-top { display: flex; gap: .8rem; align-items: center; }
+.cam-photo { flex: none; width: 96px; height: 96px; object-fit: cover; border-radius: 12px; background: var(--primary-soft); }
+@media (min-width: 640px) { .cam-photo { width: 140px; height: 140px; } }
+.cam-status { min-width: 0; flex: 1; }
+.cam-status p { margin: 0 0 .2rem; }
+.cam-verdict { font-weight: 700; font-size: 1.1rem; }
 .cam-progress { width: 100%; height: 12px; }
-.cam-foot { border-top: 1px solid var(--line); padding-top: .8rem; }
+.cam-body .seg { width: 100%; }
+.cam-ask { margin: 0 0 .5rem; font-weight: 600; }
+.cam-list { display: flex; flex-direction: column; gap: .45rem; }
+.cam-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .cam-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cam-grid .cam-opt { padding: .4rem .5rem; gap: .35rem; }
+.cam-opt { appearance: none; display: flex; align-items: center; gap: .5rem; width: 100%; min-height: 52px; padding: .4rem .75rem; border: 2px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.cam-opt:hover { border-color: var(--primary); }
+.cam-opt.on { border-color: var(--primary); background: var(--primary-soft); font-weight: 700; }
+.cam-tick { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); font-size: .8rem; line-height: 1; overflow: hidden; }
+.cam-opt.on .cam-tick { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+.cam-grid .cam-tick { border: 0; }
+.cam-grid .cam-opt.on .cam-tick { border: 2px solid var(--primary); }
+.cam-opt-name { flex: 1; min-width: 0; word-break: keep-all; }
+.cam-opt .tag-need { flex: none; margin: 0; }
+.cam-pct { flex: none; color: var(--muted, #666); font-size: .85rem; font-weight: 400; }
+.cam-foot { position: sticky; bottom: 0; z-index: 1; margin: 0 -1rem; display: flex; flex-direction: column; gap: .5rem; padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -4px 12px rgba(0, 0, 0, .06); }
+.cam-acts { display: flex; flex-wrap: wrap; gap: .5rem; }
+.cam-acts .btn { flex: 1 1 max-content; min-width: 0; justify-content: center; white-space: nowrap; padding-left: .7rem; padding-right: .7rem; }
+.cam-sub { display: flex; justify-content: space-between; gap: .5rem; }
+.cam-sub .btn { position: relative; }
 @media (max-width: 480px) {
   .recipe-head { gap: .35rem; }
   .recipe-head h1 { font-size: min(1.3rem, 5.4vw); letter-spacing: -.03em; }
